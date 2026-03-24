@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Titanium Travel & Tourism – Your World Awaits</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #e8c97a;
+    --gold-dark: #9a7a2e;
+    --black: #0a0a0a;
+    --dark: #111318;
+    --dark2: #1a1d24;
+    --dark3: #222530;
+    --white: #f5f0e8;
+    --gray: #8a8a9a;
+    --accent: #4a8fa8;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 18px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, transparent 100%);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    transition: all 0.4s;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .logo-text span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(245,240,232,0.75);
+    text-decoration: none;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black) !important;
+    padding: 10px 24px !important;
+    border-radius: 4px;
+    font-weight: 700 !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.8) 100%),
+      url('https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=1800&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes slowZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+
+  .hero-particles {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(201,168,76,0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: drift 25s linear infinite;
+  }
+  @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-60px); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 24px;
+    animation: heroIn 1.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes heroIn { from { opacity:0; transform: translateY(40px); } to { opacity:1; transform: translateY(0); } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 8px 20px; border-radius: 50px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    background: rgba(201,168,76,0.05);
+    backdrop-filter: blur(4px);
+    animation: heroIn 1.2s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .hero-badge::before { content: '✦'; font-size: 10px; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    animation: heroIn 1.2s 0.3s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    margin: 24px auto 0;
+    font-size: 18px; font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    max-width: 540px;
+    line-height: 1.7;
+    animation: heroIn 1.2s 0.4s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center;
+    margin-top: 44px;
+    animation: heroIn 1.2s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--black);
+    padding: 16px 40px; border-radius: 4px;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(201,168,76,0.4); }
+  .btn-secondary {
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--white);
+    padding: 16px 40px; border-radius: 4px;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    backdrop-filter: blur(4px);
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 60px;
+    z-index: 2;
+    animation: heroIn 1.2s 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,240,232,0.5); margin-top: 4px;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-down {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(245,240,232,0.4); font-size: 11px; letter-spacing: 2px;
+    animation: bounce 2s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(var(--gold), transparent); }
+
+  /* SECTION COMMON */
+  section { padding: 120px 60px; }
+  .section-tag {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 700;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-tag::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-sub {
+    font-size: 16px; color: rgba(245,240,232,0.55);
+    font-weight: 300; line-height: 1.7;
+    max-width: 480px;
+  }
+
+  /* DESTINATIONS */
+  .destinations { background: var(--dark); }
+  .dest-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .dest-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-rows: 320px 240px;
+    gap: 16px;
+  }
+  .dest-card {
+    position: relative; overflow: hidden; border-radius: 8px;
+    cursor: pointer;
+  }
+  .dest-card:first-child { grid-row: 1 / 3; }
+  .dest-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+  .dest-card:hover img { transform: scale(1.08); }
+  .dest-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.85) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px;
+    transition: all 0.3s;
+  }
+  .dest-card:hover .dest-overlay { background: linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.9) 100%); }
+  .dest-country {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 6px;
+  }
+  .dest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+  }
+  .dest-card:first-child .dest-name { font-size: 42px; }
+  .dest-tours {
+    font-size: 13px; color: rgba(245,240,232,0.6);
+    margin-top: 6px;
+  }
+  .dest-arrow {
+    position: absolute; top: 20px; right: 20px;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 14px;
+    opacity: 0; transform: translateY(-4px);
+    transition: all 0.3s;
+  }
+  .dest-card:hover .dest-arrow { opacity: 1; transform: translateY(0); }
+
+  /* SERVICES */
+  .services { background: var(--black); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 60px;
+  }
+  .service-card {
+    background: var(--dark2);
+    padding: 48px 36px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+    border: 1px solid rgba(201,168,76,0.05);
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .service-card:hover { background: var(--dark3); transform: translateY(-4px); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 24px;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 14px; line-height: 1.7;
+    color: rgba(245,240,232,0.5);
+  }
+  .service-num {
+    position: absolute; top: 24px; right: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 900;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+  }
+
+  /* OFFERS */
+  .offers { background: var(--dark); }
+  .offers-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .offer-card {
+    background: var(--dark2);
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.4s;
+  }
+  .offer-card:hover { transform: translateY(-8px); border-color: rgba(201,168,76,0.3); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+  .offer-img {
+    height: 220px; overflow: hidden; position: relative;
+  }
+  .offer-img img { width:100%; height:100%; object-fit:cover; transition: transform 0.5s; }
+  .offer-card:hover .offer-img img { transform: scale(1.08); }
+  .offer-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--black);
+    padding: 4px 12px; border-radius: 50px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .offer-body { padding: 24px; }
+  .offer-city { font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; font-weight: 600; }
+  .offer-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin: 6px 0 10px; }
+  .offer-desc { font-size: 13px; color: rgba(245,240,232,0.5); line-height: 1.6; margin-bottom: 20px; }
+  .offer-footer { display: flex; align-items: center; justify-content: space-between; }
+  .offer-price { font-family: 'Playfair Display', serif; }
+  .offer-price-from { font-size: 11px; color: var(--gray); display: block; }
+  .offer-price-num { font-size: 26px; font-weight: 700; color: var(--gold); }
+  .offer-price-num span { font-size: 14px; font-weight: 400; color: var(--gray); }
+  .offer-btn {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    padding: 10px 20px; border-radius: 4px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .offer-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* WHY US */
+  .whyus {
+    background: var(--black);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .whyus-img { position: relative; }
+  .whyus-img img {
+    width: 100%; border-radius: 8px;
+    filter: brightness(0.85);
+  }
+  .whyus-float {
+    position: absolute; bottom: -24px; right: -24px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    padding: 28px 32px; border-radius: 8px;
+    color: var(--black);
+    text-align: center;
+  }
+  .whyus-float-num { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; line-height: 1; }
+  .whyus-float-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+  .features { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+  .feature { display: flex; gap: 20px; align-items: flex-start; }
+  .feature-dot {
+    width: 10px; height: 10px; min-width: 10px;
+    border-radius: 50%; background: var(--gold);
+    margin-top: 6px;
+  }
+  .feature-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .feature-text { font-size: 14px; color: rgba(245,240,232,0.5); line-height: 1.6; }
+
+  /* CONTACT */
+  .contact { background: var(--dark); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 80px; align-items: start;
+    margin-top: 60px;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .contact-label { font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; font-weight: 600; }
+  .contact-val { font-size: 15px; margin-top: 4px; }
+  .contact-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: rgba(245,240,232,0.5); font-weight: 600; }
+  .form-input {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--white); padding: 14px 18px;
+    border-radius: 6px; font-family: 'Nunito', sans-serif;
+    font-size: 15px; outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: rgba(245,240,232,0.25); }
+  textarea.form-input { resize: none; height: 120px; }
+  .form-submit {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--black); border: none;
+    padding: 16px 40px; border-radius: 4px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,168,76,0.35); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 60px;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 48px;
+  }
+  .footer-brand p { font-size: 14px; color: rgba(245,240,232,0.45); line-height: 1.7; margin-top: 16px; }
+  .footer-socials { display: flex; gap: 12px; margin-top: 24px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; transition: all 0.3s; cursor: pointer;
+    text-decoration: none; color: var(--white);
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.1); }
+  .footer-col h4 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul a { color: rgba(245,240,232,0.45); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.08);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 13px; color: rgba(245,240,232,0.3); }
+  .footer-bottom .gold { color: var(--gold); }
+
+  /* BANNER BAR */
+  .offer-bar {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    padding: 14px 60px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px;
+    font-size: 13px; font-weight: 700;
+    color: var(--black);
+    letter-spacing: 1px;
+  }
+  .offer-bar span { animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.6;} }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .dest-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .dest-card:first-child { grid-row: auto; }
+    .services-grid { grid-template-columns: 1fr; }
+    .offers-grid { grid-template-columns: 1fr; }
+    .whyus { grid-template-columns: 1fr; padding: 80px 24px; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 30px; bottom: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- OFFER BAR -->
+<div class="offer-bar">
+  <span>✦</span> Special Umrah Packages 2025 — Book Now & Save Up To 30% <span>✦</span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">✈</div>
+    <div class="logo-text"><span>Titanium</span> Travel</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Saudi Arabia's Premium Travel Agency</div>
+    <h1>The World<br/>Is <em>Yours</em></h1>
+    <p>Discover extraordinary destinations with Saudi Arabia's most trusted travel experts. Luxury packages, Umrah services, and unforgettable journeys.</p>
+    <div class="hero-btns">
+      <a href="#offers" class="btn-primary">Explore Packages</a>
+      <a href="#contact" class="btn-secondary">Get a Free Quote</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">Happy Travelers</span></div>
+    <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Destinations</span></div>
+    <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Years Experience</span></div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="dest-header">
+    <div>
+      <div class="section-tag">Where Will You Go?</div>
+      <h2 class="section-title">Top <em>Destinations</em></h2>
+    </div>
+    <p class="section-sub">From ancient wonders to modern marvels — we take you there in style.</p>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80" alt="Dubai"/>
+      <div class="dest-overlay">
+        <div class="dest-country">United Arab Emirates</div>
+        <div class="dest-name">Dubai</div>
+        <div class="dest-tours">8 Tour Packages Available</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=600&q=80" alt="Egypt"/>
+      <div class="dest-overlay">
+        <div class="dest-country">Egypt</div>
+        <div class="dest-name">Cairo</div>
+        <div class="dest-tours">4 Tour Packages</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris"/>
+      <div class="dest-overlay">
+        <div class="dest-country">France</div>
+        <div class="dest-name">Paris</div>
+        <div class="dest-tours">6 Tour Packages</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1543872084-c7bd3822856f?w=600&q=80" alt="Jordan"/>
+      <div class="dest-overlay">
+        <div class="dest-country">Jordan</div>
+        <div class="dest-name">Petra</div>
+        <div class="dest-tours">3 Tour Packages</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1500916434205-0c77489c6cf7?w=600&q=80" alt="London"/>
+      <div class="dest-overlay">
+        <div class="dest-country">United Kingdom</div>
+        <div class="dest-name">London</div>
+        <div class="dest-tours">5 Tour Packages</div>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag">What We Offer</div>
+  <h2 class="section-title">Our <em>Services</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🕋</div>
+      <div class="service-name">Umrah Packages</div>
+      <div class="service-desc">Complete Umrah services including flights, accommodation near Haram, and guided spiritual tours. Tailored for individuals, families and groups.</div>
+      <div class="service-num">01</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏨</div>
+      <div class="service-name">Hotel Reservations</div>
+      <div class="service-desc">Best rate guaranteed on global hotel bookings. Access to 500,000+ hotels worldwide with exclusive corporate rates for B2B agents.</div>
+      <div class="service-num">02</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✈️</div>
+      <div class="service-name">Flight Booking</div>
+      <div class="service-desc">Domestic and international flight bookings with competitive pricing. Business, first class, and economy options available.</div>
+      <div class="service-num">03</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗺️</div>
+      <div class="service-name">Tour Packages</div>
+      <div class="service-desc">Carefully curated travel packages to Egypt, Europe, Southeast Asia, and more — including transfers, guided tours and full itineraries.</div>
+      <div class="service-num">04</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚐</div>
+      <div class="service-name">Airport Transfers</div>
+      <div class="service-desc">Comfortable and reliable airport transfers across Saudi Arabia and internationally. Private and shared options available 24/7.</div>
+      <div class="service-num">05</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <div class="service-name">Visa Assistance</div>
+      <div class="service-desc">Hassle-free visa processing services for all major destinations. Our experts guide you through every step of the application process.</div>
+      <div class="service-num">06</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL OFFERS -->
+<section class="offers" id="offers">
+  <div class="dest-header">
+    <div>
+      <div class="section-tag">Limited Time</div>
+      <h2 class="section-title">Special <em>Offers</em></h2>
+    </div>
+    <p class="section-sub">Exclusive deals handpicked for Saudi travelers this season.</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="offer-img">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai"/>
+        <div class="offer-badge">Hot Deal</div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-city">United Arab Emirates</div>
+        <div class="offer-name">Dubai City Escape</div>
+        <div class="offer-desc">5 nights in a 5-star hotel, Burj Khalifa visit, desert safari & airport transfers included.</div>
+        <div class="offer-footer">
+          <div class="offer-price">
+            <span class="offer-price-from">Starting from</span>
+            <span class="offer-price-num">SAR 2,800 <span>/ person</span></span>
+          </div>
+          <button class="offer-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-img">
+        <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=600&q=80" alt="Egypt"/>
+        <div class="offer-badge">Popular</div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-city">Egypt</div>
+        <div class="offer-name">Nile & Pyramids Tour</div>
+        <div class="offer-desc">7 nights exploring Cairo, Luxor & Aswan. Nile cruise, pyramids & guided historical tours included.</div>
+        <div class="offer-footer">
+          <div class="offer-price">
+            <span class="offer-price-from">Starting from</span>
+            <span class="offer-price-num">SAR 3,500 <span>/ person</span></span>
+          </div>
+          <button class="offer-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-img">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris"/>
+        <div class="offer-badge">New</div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-city">France</div>
+        <div class="offer-name">Paris Luxury Getaway</div>
+        <div class="offer-desc">6 nights in central Paris, Eiffel Tower visit, guided city tour & luxury hotel accommodation.</div>
+        <div class="offer-footer">
+          <div class="offer-price">
+            <span class="offer-price-from">Starting from</span>
+            <span class="offer-price-num">SAR 5,200 <span>/ person</span></span>
+          </div>
+          <button class="offer-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="whyus" id="about">
+  <div class="whyus-img">
+    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=700&q=80" alt="Travel"/>
+    <div class="whyus-float">
+      <div class="whyus-float-num">15+</div>
+      <div class="whyus-float-label">Years Serving<br/>Saudi Travelers</div>
+    </div>
+  </div>
+  <div>
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">Travel With <em>Confidence</em></h2>
+    <p class="section-sub">Titanium Travel & Tourism has been the trusted choice for thousands of Saudi families and businesses.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <div>
+          <div class="feature-title">Best Rate Guaranteed</div>
+          <div class="feature-text">We guarantee you the lowest rates on hotels, flights and packages — or we match any competitor's price.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <div>
+          <div class="feature-title">24/7 Customer Support</div>
+          <div class="feature-text">Our dedicated team is available around the clock — in Arabic and English — to assist you before, during, and after your trip.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <div>
+          <div class="feature-title">Licensed & Accredited</div>
+          <div class="feature-text">Fully licensed by the Saudi Commission for Tourism and IATA accredited for international bookings.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <div>
+          <div class="feature-title">Trusted by 12,000+ Travelers</div>
+          <div class="feature-text">From Al Khobar to Riyadh — Saudi families trust us year after year for Umrah, vacations and business travel.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag">Reach Out</div>
+  <h2 class="section-title">Plan Your <em>Journey</em></h2>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-val">Bashar Ibn Burd St, Al Olaya District<br/>Al Khobar 34445, Saudi Arabia</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">920006161</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">reservations@titaniumksa.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-val">Sunday – Thursday: 9AM – 6PM<br/>Saturday: 10AM – 3PM</div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="return false;">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Your name"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone / WhatsApp</label>
+          <input class="form-input" type="tel" placeholder="+966 XX XXX XXXX"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interested In</label>
+        <select class="form-input">
+          <option value="" disabled selected>Select a service</option>
+          <option>Umrah Package</option>
+          <option>Hotel Reservation</option>
+          <option>Tour Package</option>
+          <option>Flight Booking</option>
+          <option>Visa Assistance</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="Tell us about your travel plans..."></textarea>
+      </div>
+      <button class="form-submit" type="submit">Send Enquiry ✈</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="text-decoration:none;">
+        <div class="logo-icon">✈</div>
+        <div class="logo-text"><span>Titanium</span> Travel</div>
+      </a>
+      <p>Your trusted travel partner based in Al Khobar, Saudi Arabia. Serving individual travelers, families and corporate clients since 2009.</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/titaniumksa" class="social-btn">f</a>
+        <a href="https://www.instagram.com/titaniumksa/" class="social-btn">ig</a>
+        <a href="https://twitter.com/titaniumksa" class="social-btn">𝕏</a>
+        <a href="https://www.youtube.com/channel/UCDh4YMYagPAi2tidNW8lSZg" class="social-btn">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#offers">Special Offers</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Umrah Packages</a></li>
+        <li><a href="#">Hotel Booking</a></li>
+        <li><a href="#">Flight Booking</a></li>
+        <li><a href="#">Tour Packages</a></li>
+        <li><a href="#">Visa Assistance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:920006161">920006161</a></li>
+        <li><a href="mailto:reservations@titaniumksa.com">reservations@titaniumksa.com</a></li>
+        <li><a href="#">Al Khobar, Saudi Arabia</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span class="gold">Titanium Travel & Tourism</span>. All rights reserved.</p>
+    <p>Designed with <span class="gold">✦</span> for Saudi travelers</p>
+  </div>
+</footer>
+
+</body>
+</html>
